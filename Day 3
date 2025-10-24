@@ -1,0 +1,38 @@
+#include <stdio.h>
+
+int main() {
+    int units;
+    float bill = 0.0;                     // To store the total calculated bill
+    const float meter_charge = 50.0;      // Fixed meter charge for every user
+
+    // Input: Total units consumed
+    printf("Enter total units consumed: ");
+    scanf("%d", &units);
+
+    // Bill calculation based on slab rates
+    if (units <= 100) {
+        // If units are 100 or less → ₹3 per unit
+        bill = (units*3.0) + 50;
+    } 
+    else if (units <= 200) {
+        // For first 100 units → ₹3, remaining units → ₹4.5
+        bill = (units*4.50) + 50;
+    } 
+    else if (units <= 300) {
+        // For first 100 → ₹3, next 100 → ₹4.5, remaining → ₹6
+        bill = (units*6.0) + 50;
+    } 
+    else {
+        // For first 100 → ₹3, next 100 → ₹4.5, next 100 → ₹6, remaining → ₹8
+        bill = (units*8.0) + 50;
+    }
+
+   
+
+    // Display the result
+    printf("\nElectricity Bill Summary:\n");
+    printf("Units Consumed: %d\n", units);
+    printf("Total Bill (including ₹%.0f meter charge): ₹%.2f\n", meter_charge, bill);
+
+    return 0;
+}
